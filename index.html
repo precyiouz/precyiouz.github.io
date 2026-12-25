@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toko Claire — Aplikasi Premium Digital Boutique</title>
+  <meta name="description" content="Toko Claire: digital boutique aplikasi premium terpercaya dengan tampilan retro scrapbook yang playful." />
+
+  <!-- Google Fonts: Rounded Bold untuk judul & font bersih untuk isi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Menghubungkan ke file CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Wadah utama bergaya jendela browser mini / scrapbook -->
+  <div class="app-shell">
+    <!-- HEADER MINI BROWSER -->
+    <header class="mini-browser-header">
+      <div class="browser-top-row">
+        <button type="button" class="icon-btn home-dot-btn" data-nav="home" aria-label="Ke Beranda">
+          <span aria-hidden="true">🏠</span>
+        </button>
+
+        <div class="browser-address-bar" aria-label="Alamat toko">
+          <span class="address-sparkle" aria-hidden="true">✦</span>
+          <span id="storeAddressText">tokoclaire.shop/</span>
+        </div>
+
+        <button type="button" class="icon-btn cart-top-btn" data-nav="cart" aria-label="Buka Keranjang">
+          <span aria-hidden="true">🛒</span>
+          <span class="cart-badge" id="headerCartBadge">0</span>
+        </button>
+      </div>
+
+      <!-- Bar Navigasi Atas (Pil) -->
+      <nav class="top-pill-nav" aria-label="Navigasi utama">
+        <button type="button" class="pill-btn active" data-nav="home">Home</button>
+        <button type="button" class="pill-btn" data-nav="pricelist">Pricelist</button>
+        <button type="button" class="pill-btn" data-nav="info">Info &amp; Panduan</button>
+        <button type="button" class="pill-btn" data-nav="testimonials">Testimoni</button>
+        <button type="button" class="pill-btn" data-nav="socials">Socials</button>
+      </nav>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-content" id="mainContent">
+
+      <!-- 1. HALAMAN HOME -->
+      <section id="view-home" class="page-view active" aria-labelledby="homeHeading">
+        <!-- Banner Ilustratif Scrapbook -->
+        <div class="hero-banner-card">
+          <span class="sticker sticker-clip" aria-hidden="true">📎</span>
+          <span class="sticker sticker-ribbon" aria-hidden="true">🎀</span>
+          <span class="sticker sticker-star-top" aria-hidden="true">✦</span>
+          <span class="sticker sticker-star-bottom" aria-hidden="true">★</span>
+
+          <div class="brand-logo-wrap">
+            <div class="brand-logo-badge" aria-hidden="true">TC</div>
+            <div class="brand-logo-text">
+              <p class="brand-eyebrow" id="storeTagline">whimsical digital boutique</p>
+              <h1 id="homeHeading" class="brand-title">Toko Claire</h1>
+            </div>
+          </div>
+
+          <div class="hero-bubble">
+            <p class="hero-welcome" id="heroWelcomeText">
+              Hai, selamat datang di Toko Claire! Pilih aplikasi premium favoritmu, masukkan ke keranjang, lalu checkout langsung ke WhatsApp admin.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tombol Aksi Utama (Mirip Grid Menu di Screenshot) -->
+        <div class="home-cta-stack">
+          <button type="button" class="btn-primary-cta" data-nav="pricelist">
+            <span>Lihat Pricelist</span>
+            <span aria-hidden="true">✦</span>
+          </button>
+
+          <div class="home-grid-buttons">
+            <button type="button" class="btn-grid-card card-sage" data-nav="info">
+              <span class="btn-grid-icon" aria-hidden="true">📖</span>
+              <span>Cara Order</span>
+            </button>
+
+            <button type="button" class="btn-grid-card card-peach" id="homeChatAdminBtn">
+              <span class="btn-grid-icon" aria-hidden="true">💬</span>
+              <span>Chat Admin</span>
+            </button>
+
+            <button type="button" class="btn-grid-card card-periwinkle" data-nav="testimonials">
+              <span class="btn-grid-icon" aria-hidden="true">⭐</span>
+              <span>Testimoni</span>
+            </button>
+
+            <button type="button" class="btn-grid-card card-butter" data-nav="cart">
+              <span class="btn-grid-icon" aria-hidden="true">🛒</span>
+              <span>Keranjang (<span id="homeCartCount">0</span>)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Highlight Info Cepat -->
+        <div class="scrapbook-note-card">
+          <div class="note-tape" aria-hidden="true"></div>
+          <h2 class="section-subtitle">Kenapa belanja di Toko Claire?</h2>
+          <ul class="perk-list">
+            <li>Harga ramah kantong dengan pilihan durasi fleksibel.</li>
+            <li>Order praktis langsung terhubung ke WhatsApp admin.</li>
+            <li>Keranjang tersimpan otomatis di browser (tidak hilang saat refresh).</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 2. HALAMAN PRICELIST -->
+      <section id="view-pricelist" class="page-view" aria-labelledby="pricelistHeading">
+        <div class="section-header-card card-sage">
+          <h2 id="pricelistHeading" class="section-title">Pricelist Aplikasi Premium</h2>
+          <p class="section-desc">Pilih paket &amp; durasi yang kamu mau, lalu klik tambah ke keranjang.</p>
+        </div>
+
+        <!-- Pencarian & Filter Kategori -->
+        <div class="filter-panel">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="productSearchInput"
+              placeholder="Cari Canva, Spotify, Netflix..."
+              aria-label="Cari produk"
+            />
+          </div>
+
+          <div class="category-chips" id="categoryFilterBar" role="tablist" aria-label="Filter kategori">
+            <!-- Diisi otomatis oleh script.js dari data.js -->
+          </div>
+        </div>
+
+        <!-- Daftar Produk -->
+        <div class="product-grid" id="productGrid">
+          <!-- Kartu produk dirender otomatis oleh script.js -->
+        </div>
+
+        <!-- Tampilan jika hasil pencarian kosong -->
+        <div class="empty-state" id="emptyProductState" hidden>
+          <p class="empty-icon" aria-hidden="true">🔎</p>
+          <p class="empty-title">Produk tidak ditemukan</p>
+          <p class="empty-desc">Coba kata kunci lain atau pilih kategori Semua.</p>
+        </div>
+      </section>
+
+      <!-- 3. HALAMAN KERANJANG & CHECKOUT -->
+      <section id="view-cart" class="page-view" aria-labelledby="cartHeading">
+        <div class="section-header-card card-butter">
+          <h2 id="cartHeading" class="section-title">Keranjang Belanja</h2>
+          <p class="section-desc">Cek kembali pesananmu sebelum checkout ke WhatsApp admin.</p>
+        </div>
+
+        <!-- Daftar Item Keranjang -->
+        <div class="cart-items-list" id="cartItemsContainer">
+          <!-- Dirender otomatis oleh script.js -->
+        </div>
+
+        <!-- Tampilan Keranjang Kosong -->
+        <div class="empty-state" id="emptyCartState">
+          <p class="empty-icon" aria-hidden="true">🛍️</p>
+          <p class="empty-title">Keranjang masih kosong</p>
+          <p class="empty-desc">Yuk pilih aplikasi premium favoritmu di halaman Pricelist!</p>
+          <button type="button" class="btn-primary-cta btn-inline" data-nav="pricelist">
+            Belanja Sekarang
+          </button>
+        </div>
+
+        <!-- Ringkasan Total & Form Checkout -->
+        <div class="checkout-card" id="checkoutSection" hidden>
+          <div class="total-row">
+            <span>Total Estimasi</span>
+            <strong id="cartTotalText">Rp0</strong>
+          </div>
+
+          <p class="checkout-warning">
+            <strong>Catatan:</strong> Checkout ini akan membuka WhatsApp admin untuk konfirmasi stok &amp; pembayaran. Pesanan <strong>belum dianggap dibayar</strong> sebelum dikonfirmasi admin.
+          </p>
+
+          <form id="checkoutForm" class="checkout-form">
+            <div class="form-group">
+              <label for="buyerNameInput">Nama Pembeli <span class="required">*</span></label>
+              <input
+                type="text"
+                id="buyerNameInput"
+                name="buyerName"
+                placeholder="Contoh: Nadia"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="buyerNoteInput">Catatan (opsional)</label>
+              <textarea
+                id="buyerNoteInput"
+                name="buyerNote"
+                rows="3"
+                placeholder="Contoh: Minta info cara aktivasi ya kak"
+              ></textarea>
+            </div>
+
+            <div class="checkout-actions">
+              <button type="submit" class="btn-primary-cta btn-checkout-wa">
+                <span>Checkout via WhatsApp</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+              <button type="button" class="btn-secondary-outline" id="clearCartBtn">
+                Kosongkan Keranjang
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 4. HALAMAN INFO & PANDUAN -->
+      <section id="view-info" class="page-view" aria-labelledby="infoHeading">
+        <div class="section-header-card card-periwinkle">
+          <h2 id="infoHeading" class="section-title">Info &amp; Panduan</h2>
+          <p class="section-desc">Cara order, ketentuan, garansi, komplain, dan FAQ.</p>
+        </div>
+
+        <div class="info-block-card">
+          <h3 class="section-subtitle">Cara Order</h3>
+          <ol class="step-list" id="howToOrderList">
+            <!-- Diisi otomatis dari data.js -->
+          </ol>
+        </div>
+
+        <div class="info-block-card">
+          <h3 class="section-subtitle">Ketentuan &amp; Garansi</h3>
+          <ul class="perk-list" id="termsList">
+            <!-- Diisi otomatis dari data.js -->
+          </ul>
+        </div>
+
+        <div class="info-block-card">
+          <h3 class="section-subtitle">FAQ (Tanya Jawab)</h3>
+          <div class="faq-accordion" id="faqContainer">
+            <!-- Diisi otomatis dari data.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. HALAMAN TESTIMONI -->
+      <section id="view-testimonials" class="page-view" aria-labelledby="testimonialHeading">
+        <div class="section-header-card card-peach">
+          <div class="demo-pill">DATA CONTOH / DEMO</div>
+          <h2 id="testimonialHeading" class="section-title">Testimoni Pembeli</h2>
+          <p class="section-desc">Semua ulasan di bawah ini adalah contoh (demo) dan bisa kamu ganti lewat <code>data.js</code>.</p>
+        </div>
+
+        <div class="testimonial-grid" id="testimonialGrid">
+          <!-- Dirender otomatis oleh script.js -->
+        </div>
+      </section>
+
+      <!-- 6. HALAMAN SOCIALS -->
+      <section id="view-socials" class="page-view" aria-labelledby="socialsHeading">
+        <div class="section-header-card card-sage">
+          <div class="demo-pill">DATA CONTOH / DEMO</div>
+          <h2 id="socialsHeading" class="section-title">Socials Toko Claire</h2>
+          <p class="section-desc">Hubungi admin atau ikuti update promo melalui kanal resmi berikut.</p>
+        </div>
+
+        <div class="socials-stack" id="socialsContainer">
+          <!-- Tombol WhatsApp, Telegram, dan X dirender otomatis oleh script.js -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER KECIL -->
+    <footer class="app-footer">
+      <p>© <span id="currentYear">2026</span> <strong id="footerStoreName">Toko Claire</strong> · Digital Boutique</p>
+      <p class="footer-note">Beberapa testimoni &amp; tautan sosial bertanda demo dapat diubah di <code>data.js</code>.</p>
+    </footer>
+
+    <!-- NAVIGASI BAWAH TETAP (FIXED) UNTUK HP & TABLET -->
+    <nav class="bottom-nav" aria-label="Navigasi bawah">
+      <button type="button" class="bottom-nav-item active" data-nav="home">
+        <span class="bnav-icon" aria-hidden="true">🏠</span>
+        <span class="bnav-label">Home</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-nav="pricelist">
+        <span class="bnav-icon" aria-hidden="true">🛍️</span>
+        <span class="bnav-label">Pricelist</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-nav="info">
+        <span class="bnav-icon" aria-hidden="true">📖</span>
+        <span class="bnav-label">Info</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-nav="cart">
+        <span class="bnav-icon-wrap">
+          <span class="bnav-icon" aria-hidden="true">🛒</span>
+          <span class="cart-badge bottom-badge" id="bottomCartBadge">0</span>
+        </span>
+        <span class="bnav-label">Keranjang</span>
+      </button>
+      <button type="button" class="bottom-nav-item" id="bottomChatBtn">
+        <span class="bnav-icon" aria-hidden="true">💬</span>
+        <span class="bnav-label">Chat</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Notifikasi Toast (muncul saat item ditambah ke keranjang) -->
+  <div class="toast-message" id="toastMessage" role="status" aria-live="polite"></div>
+
+  <!-- Menghubungkan JavaScript (urutan penting: data.js dulu baru script.js) -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
